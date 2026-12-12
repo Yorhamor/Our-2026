@@ -2,44 +2,113 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Our 2026 — For You</title>
   <style>
+    /* =========================================================
+       EDIT HERE: BACKGROUND & THEME COLORS
+       Change any hex code below to restyle the whole page!
+       ========================================================= */
     :root {
-      --bg-top: #181c3a;
-      --bg-bottom: #0b0d1a;
-      --card-bg: rgba(255, 251, 235, 0.96);
+      --bg-top: #231942;        /* Deep twilight plum */
+      --bg-mid: #16132b;        /* Midnight indigo */
+      --bg-bottom: #0b0918;     /* Deep night base */
+      --glow-1: rgba(251, 113, 133, 0.22); /* Soft pink ambient glow */
+      --glow-2: rgba(192, 132, 252, 0.18); /* Soft lavender ambient glow */
+
+      --bg-heart-color: #fda4af; /* Floating background hearts */
+      --bg-sparkle-color: #fde68a; /* Twinkling background stars/sparkles */
+
+      --card-bg: rgba(255, 251, 242, 0.97);
       --ink: #1e293b;
-      --muted: #64748b;
       --accent: #fb7185;
       --accent-dark: #e11d48;
       --gold: #facc15;
       --stem: #34d399;
-      --box-bg: #1e2449;
-      --box-hover: #2a3263;
-      --box-open: #fff1f2;
+
+      --box-bg: rgba(36, 30, 68, 0.85);
+      --box-hover: rgba(54, 45, 98, 0.95);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, var(--bg-top), var(--bg-bottom));
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 18% 20%, var(--glow-1), transparent 45%),
+        radial-gradient(circle at 82% 75%, var(--glow-2), transparent 48%),
+        linear-gradient(170deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       color: #f8fafc;
       font-family: 'Georgia', serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px 64px;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Fireworks & hearts canvas behind/above content */
+    /* --- CUTE ANIMATED BACKGROUND LAYER --- */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: var(--bg-heart-color);
+      opacity: 0;
+      user-select: none;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.35));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.38;
+      }
+      85% {
+        opacity: 0.32;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(24px) rotate(18deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .bg-sparkle {
+      position: absolute;
+      color: var(--bg-sparkle-color);
+      user-select: none;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.12;
+        transform: scale(0.75) rotate(0deg);
+      }
+      50% {
+        opacity: 0.75;
+        transform: scale(1.2) rotate(20deg);
+      }
+    }
+
+    /* Fireworks & finale hearts canvas */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -51,7 +120,7 @@
 
     .stage {
       width: 100%;
-      max-width: 720px;
+      max-width: 640px;
       position: relative;
       z-index: 10;
     }
@@ -59,8 +128,8 @@
     .screen {
       display: none;
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: translateY(14px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
     }
 
     .screen.active {
@@ -74,12 +143,12 @@
 
     .screen.fading-out {
       opacity: 0;
-      transform: translateY(-12px);
+      transform: translateY(-10px);
     }
 
     /* --- 1. OPENING SCREEN --- */
     .opening-box {
-      min-height: 75vh;
+      min-height: 76dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -87,12 +156,13 @@
       text-align: center;
       cursor: pointer;
       user-select: none;
+      padding: 16px;
     }
 
     .flower {
       position: relative;
-      width: 110px;
-      height: 155px;
+      width: 112px;
+      height: 156px;
       margin-bottom: 18px;
       transform-origin: bottom center;
       animation: sway 3.8s ease-in-out infinite;
@@ -124,13 +194,13 @@
 
     .leaf.l {
       bottom: 42px;
-      left: 29px;
+      left: 30px;
       transform: rotate(-18deg);
     }
 
     .leaf.r {
       bottom: 28px;
-      right: 29px;
+      right: 30px;
       transform: scaleX(-1) rotate(-18deg);
     }
 
@@ -146,7 +216,7 @@
 
     @keyframes breathe {
       0%, 100% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.06); }
+      50% { transform: translateX(-50%) scale(1.07); }
     }
 
     .petal {
@@ -160,9 +230,7 @@
       transform-origin: bottom right;
     }
 
-    .petal:nth-child(even) {
-      background: #fda4af;
-    }
+    .petal:nth-child(even) { background: #fda4af; }
     .petal:nth-child(1) { transform: translate(-100%, -100%) rotate(0deg); }
     .petal:nth-child(2) { transform: translate(-100%, -100%) rotate(60deg); }
     .petal:nth-child(3) { transform: translate(-100%, -100%) rotate(120deg); }
@@ -183,62 +251,64 @@
     }
 
     .greeting {
-      font-size: clamp(2.1rem, 6vw, 3.2rem);
+      font-size: clamp(2rem, 7vw, 3.1rem);
       font-weight: normal;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       margin-bottom: 10px;
       color: #fff1f2;
     }
 
     .tap-note {
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.9rem;
-      color: #94a3b8;
-      letter-spacing: 0.6px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      letter-spacing: 0.4px;
     }
 
     /* --- LETTER & FINAL CARD --- */
     .paper-card {
       background: var(--card-bg);
       color: var(--ink);
-      border-radius: 14px;
-      padding: clamp(24px, 5vw, 42px);
+      border-radius: 18px;
+      padding: clamp(22px, 5vw, 40px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      line-height: 1.7;
+      line-height: 1.72;
     }
 
     .paper-card h2 {
       color: var(--accent-dark);
-      font-size: clamp(1.4rem, 3.5vw, 1.9rem);
-      margin-bottom: 16px;
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      margin-bottom: 14px;
     }
 
     .paper-card p {
       margin-bottom: 14px;
-      font-size: 1.02rem;
+      font-size: clamp(0.98rem, 3.6vw, 1.05rem);
     }
 
     .btn-row {
-      margin-top: 24px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      justify-content: flex-end;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .btn {
       font-family: system-ui, -apple-system, sans-serif;
       border: none;
       border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 0.95rem;
+      padding: 13px 20px;
+      min-height: 46px;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
@@ -252,30 +322,32 @@
     }
 
     .btn-soft {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
-    .btn-soft:hover {
-      background: rgba(255, 255, 255, 0.2);
+    .btn-soft-dark {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
 
-    /* --- REASONS GRID --- */
+    /* --- REASONS GRID (ALL BOXES) --- */
     .reasons-header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .reasons-header h2 {
-      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-size: clamp(1.45rem, 5vw, 2rem);
       margin-bottom: 6px;
       color: #ffe4e6;
     }
 
     .reasons-header p {
       font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #cbd5e1;
     }
 
@@ -284,8 +356,8 @@
       margin-top: 10px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(251, 113, 133, 0.16);
-      border: 1px solid rgba(251, 113, 133, 0.35);
+      background: rgba(251, 113, 133, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.38);
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.82rem;
       color: #fda4af;
@@ -293,84 +365,175 @@
 
     .reasons-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
+    @media (min-width: 540px) {
+      .reasons-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
     .reason-box {
-      min-height: 124px;
+      min-height: 112px;
       background: var(--box-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 14px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
       font-family: system-ui, -apple-system, sans-serif;
+      position: relative;
     }
 
     .reason-box:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       background: var(--box-hover);
-      border-color: rgba(251, 113, 133, 0.5);
+      border-color: rgba(251, 113, 133, 0.55);
+    }
+
+    .reason-box:active {
+      transform: scale(0.97);
+    }
+
+    .reason-box .box-icon {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
     }
 
     .reason-box .num {
       font-size: 0.78rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #fda4af;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .reason-box .closed-label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #f1f5f9;
+      font-size: 0.86rem;
+      color: #e2e8f0;
     }
 
-    .reason-box.opened {
-      background: var(--box-open);
+    /* Subtle checkmark badge once opened at least once */
+    .reason-box.seen {
+      border-color: rgba(253, 164, 175, 0.48);
+      background: rgba(58, 37, 78, 0.88);
+    }
+
+    .reason-box.seen::after {
+      content: "♥";
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.85rem;
+      color: #fb7185;
+    }
+
+    /* --- SINGLE SPOTLIGHT BOX POPUP --- */
+    .spotlight-wrap {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .spotlight-card {
+      background: var(--card-bg);
       color: var(--ink);
-      border-color: #fda4af;
-      justify-content: flex-start;
-      gap: 8px;
+      border-radius: 20px;
+      padding: clamp(22px, 5vw, 34px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      text-align: center;
     }
 
-    .reason-box.opened .num {
+    .spotlight-tag {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       color: var(--accent-dark);
-      margin-bottom: 0;
+      background: #ffe4e6;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
 
-    .reason-box.opened img {
+    .spotlight-photo {
       width: 100%;
-      height: 82px;
+      max-height: 300px;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
 
-    .reason-box.opened .photo-fallback {
-      width: 100%;
-      height: 64px;
-      border-radius: 8px;
+    .spotlight-emoji-box {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
       background: linear-gradient(135deg, #ffe4e6, #fef3c7);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 2.6rem;
+      box-shadow: 0 8px 20px rgba(251, 113, 133, 0.18);
     }
 
-    .reason-box.opened .reason-text {
-      font-size: 0.85rem;
-      line-height: 1.4;
+    .spotlight-message {
+      font-size: clamp(1.12rem, 4.2vw, 1.35rem);
+      line-height: 1.65;
       color: #1e293b;
+      margin-bottom: 24px;
     }
 
-    /* --- FINALE BANNER --- */
+    .spotlight-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spotlight-nav-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile button stacking on very narrow screens */
+    @media (max-width: 440px) {
+      .btn-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .btn-row .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
     .finale-badge {
       display: inline-block;
       font-family: system-ui, -apple-system, sans-serif;
@@ -388,6 +551,10 @@
 </head>
 <body>
 
+  <!-- Animated Cute Background Layer -->
+  <div class="bg-decor" id="bg-decor" aria-hidden="true"></div>
+
+  <!-- Fireworks & Finale Hearts Layer -->
   <canvas id="fx-canvas"></canvas>
 
   <main class="stage">
@@ -409,7 +576,7 @@
           </div>
         </div>
         <h1 class="greeting">Hello, my love</h1>
-        <p class="tap-note">Click anywhere to open your letter</p>
+        <p class="tap-note">Tap anywhere to open your letter</p>
       </div>
     </section>
 
@@ -430,7 +597,7 @@
         <p><strong>Always yours,</strong></p>
 
         <div class="btn-row">
-          <button class="btn btn-soft" onclick="goToScreen('screen-opening')">Back</button>
+          <button class="btn btn-soft-dark" onclick="goToScreen('screen-opening')">← Back</button>
           <button class="btn btn-primary" onclick="goToScreen('screen-reasons')">
             Reasons Why I Adore You →
           </button>
@@ -438,22 +605,30 @@
       </div>
     </section>
 
-    <!-- 3. COUNTLESS REASONS -->
+    <!-- 3. REASONS (GRID + SINGLE SPOTLIGHT VIEW) -->
     <section id="screen-reasons" class="screen">
-      <div class="reasons-header">
-        <!-- EDIT HERE -->
-        <h2>Reasons Why I Adore You</h2>
-        <p>Click any box to reveal a note or a memory</p>
-        <div class="progress-pill" id="progress-pill">0 revealed</div>
+      <!-- All Boxes View -->
+      <div id="reasons-grid-view">
+        <div class="reasons-header">
+          <!-- EDIT HERE -->
+          <h2>Reasons Why I Adore You</h2>
+          <p>Tap a box to open it one at a time</p>
+          <div class="progress-pill" id="progress-pill">0 opened</div>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid"></div>
+
+        <div class="btn-row" style="margin-top: 26px;">
+          <button class="btn btn-soft" onclick="goToScreen('screen-letter')">← Back to Letter</button>
+          <button class="btn btn-primary" onclick="goToScreen('screen-closing')">
+            One Last Message →
+          </button>
+        </div>
       </div>
 
-      <div class="reasons-grid" id="reasons-grid"></div>
-
-      <div class="btn-row" style="justify-content: space-between; margin-top: 28px;">
-        <button class="btn btn-soft" onclick="goToScreen('screen-letter')">← Back to Letter</button>
-        <button class="btn btn-primary" onclick="goToScreen('screen-closing')">
-          One Last Message →
-        </button>
+      <!-- Single Box Spotlight View (hides other boxes while open) -->
+      <div id="reason-spotlight-view" class="spotlight-wrap hidden">
+        <div class="spotlight-card" id="spotlight-card"></div>
       </div>
     </section>
 
@@ -470,11 +645,11 @@
           Wishing you peace, strength, and good things ahead as we close out the year together.
         </p>
 
-        <div class="btn-row" style="justify-content: space-between;">
-          <button class="btn btn-soft" style="color: #1e293b; border-color: #cbd5e1;" onclick="goToScreen('screen-reasons')">
+        <div class="btn-row">
+          <button class="btn btn-soft-dark" onclick="goToScreen('screen-reasons')">
             ← Back to Boxes
           </button>
-          <button class="btn btn-primary" id="fireworks-btn" onclick="triggerFinale()">
+          <button class="btn btn-primary" onclick="triggerFinale()">
             Celebrate With Fireworks &amp; Hearts ✨
           </button>
         </div>
@@ -483,9 +658,12 @@
   </main>
 
   <script>
-    // EDIT HERE: Add as many reasons as you want!
-    // Optional: add `photo: "images/pic1.jpg"` (upload images to your GitHub repo first).
-    // If `photo` is omitted or fails to load, a cute heart badge appears automatically.
+    /* =========================================================
+       EDIT HERE: YOUR REASONS & OPTIONAL PHOTOS
+       To add a photo to any box:
+       1. Upload the photo to your GitHub repo (e.g., "pic1.jpg")
+       2. Add `photo: "pic1.jpg",` inside that item below!
+       ========================================================= */
     const REASONS = [
       { text: "The way you listen when I'm thinking out loud.", emoji: "🎧" },
       { text: "Your drive and how seriously you go after what matters to you.", emoji: "🔥" },
@@ -501,11 +679,55 @@
       { text: "Everything we're still going to build together.", emoji: "🚀" }
     ];
 
+    /* =========================================================
+       EDIT HERE: CUTE BACKGROUND DECORATIONS
+       Change counts or symbols (e.g., ['♥', '♡', '💕'] or ['✦', '✧', '⋆'])
+       ========================================================= */
+    const BG_CONFIG = {
+      heartCount: 16,
+      sparkleCount: 22,
+      heartSymbols: ['♥', '♡', '❥'],
+      sparkleSymbols: ['✦', '✧', '⋆', '·']
+    };
+
+    function initCuteBackground() {
+      const decor = document.getElementById('bg-decor');
+
+      for (let i = 0; i < BG_CONFIG.heartCount; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-heart';
+        el.textContent = BG_CONFIG.heartSymbols[i % BG_CONFIG.heartSymbols.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.fontSize = `${14 + Math.random() * 18}px`;
+        el.style.animationDuration = `${11 + Math.random() * 11}s`;
+        el.style.animationDelay = `${-Math.random() * 18}s`;
+        decor.appendChild(el);
+      }
+
+      for (let i = 0; i < BG_CONFIG.sparkleCount; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-sparkle';
+        el.textContent = BG_CONFIG.sparkleSymbols[i % BG_CONFIG.sparkleSymbols.length];
+        el.style.left = `${Math.random() * 100}%`;
+        el.style.top = `${Math.random() * 100}%`;
+        el.style.fontSize = `${10 + Math.random() * 12}px`;
+        el.style.animationDuration = `${2.4 + Math.random() * 3.2}s`;
+        el.style.animationDelay = `${-Math.random() * 4}s`;
+        decor.appendChild(el);
+      }
+    }
+    initCuteBackground();
+
     // --- SCREEN NAVIGATION ---
     function goToScreen(targetId) {
       const current = document.querySelector('.screen.active');
       const next = document.getElementById(targetId);
       if (!next || current === next) return;
+
+      // Always reset spotlight view to the grid when entering reasons
+      if (targetId === 'screen-reasons') {
+        closeSpotlight();
+      }
 
       if (current) {
         current.classList.remove('visible');
@@ -513,7 +735,7 @@
         setTimeout(() => {
           current.classList.remove('active', 'fading-out');
           showNext(next);
-        }, 260);
+        }, 220);
       } else {
         showNext(next);
       }
@@ -529,13 +751,18 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- BUILD REASONS BOXES ---
+    // --- REASONS GRID & SINGLE SPOTLIGHT LOGIC ---
     const grid = document.getElementById('reasons-grid');
+    const gridView = document.getElementById('reasons-grid-view');
+    const spotlightView = document.getElementById('reason-spotlight-view');
+    const spotlightCard = document.getElementById('spotlight-card');
     const progressPill = document.getElementById('progress-pill');
-    let openedCount = 0;
+
+    const seenSet = new Set();
+    const boxElements = [];
 
     function updateProgress() {
-      progressPill.textContent = `${openedCount} of ${REASONS.length} revealed`;
+      progressPill.textContent = `${seenSet.size} of ${REASONS.length} opened`;
     }
 
     REASONS.forEach((item, index) => {
@@ -544,45 +771,76 @@
       box.setAttribute('role', 'button');
       box.setAttribute('tabindex', '0');
       box.innerHTML = `
+        <span class="box-icon">💌</span>
         <span class="num">Reason #${index + 1}</span>
         <span class="closed-label">Tap to open</span>
       `;
 
-      const openBox = () => {
-        if (box.classList.contains('opened')) return;
-        box.classList.add('opened');
-        openedCount++;
-        updateProgress();
-
-        let mediaHtml = `<div class="photo-fallback">${item.emoji || '❤️'}</div>`;
-        if (item.photo) {
-          mediaHtml = `
-            <img src="${item.photo}" alt="Memory ${index + 1}"
-              onerror="this.outerHTML='<div class=\\'photo-fallback\\'>${item.emoji || '❤️'}</div>';" />
-          `;
-        }
-
-        box.innerHTML = `
-          <span class="num">#${index + 1}</span>
-          ${mediaHtml}
-          <span class="reason-text">${item.text}</span>
-        `;
-      };
-
-      box.addEventListener('click', openBox);
+      box.addEventListener('click', () => openSpotlight(index));
       box.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openBox();
+          openSpotlight(index);
         }
       });
 
       grid.appendChild(box);
+      boxElements.push(box);
     });
 
     updateProgress();
 
-    // --- FIREWORKS & FLOATING HEARTS ---
+    function openSpotlight(index) {
+      const item = REASONS[index];
+      seenSet.add(index);
+      boxElements[index].classList.add('seen');
+      boxElements[index].querySelector('.box-icon').textContent = '💖';
+      boxElements[index].querySelector('.closed-label').textContent = 'Tap to read again';
+      updateProgress();
+
+      let mediaHtml = `<div class="spotlight-emoji-box">${item.emoji || '❤️'}</div>`;
+      if (item.photo) {
+        mediaHtml = `
+          <img class="spotlight-photo" src="${item.photo}" alt="Memory ${index + 1}"
+            onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${item.emoji || '❤️'}</div>';" />
+        `;
+      }
+
+      const prevIndex = (index - 1 + REASONS.length) % REASONS.length;
+      const nextIndex = (index + 1) % REASONS.length;
+
+      spotlightCard.innerHTML = `
+        <span class="spotlight-tag">Reason #${index + 1} of ${REASONS.length}</span>
+        ${mediaHtml}
+        <p class="spotlight-message">${item.text}</p>
+        <div class="spotlight-controls">
+          <button class="btn btn-primary" onclick="closeSpotlight()">
+            ← Back to All Boxes
+          </button>
+          <div class="spotlight-nav-pair">
+            <button class="btn btn-soft-dark" onclick="openSpotlight(${prevIndex})">‹ Previous</button>
+            <button class="btn btn-soft-dark" onclick="openSpotlight(${nextIndex})">Next ›</button>
+          </div>
+        </div>
+      `;
+
+      // Hide the grid and show only this box
+      gridView.classList.add('hidden');
+      spotlightView.classList.remove('hidden');
+      // Re-trigger pop animation when switching between Previous/Next
+      spotlightView.style.animation = 'none';
+      spotlightView.offsetHeight;
+      spotlightView.style.animation = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeSpotlight() {
+      spotlightView.classList.add('hidden');
+      gridView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- FIREWORKS & FLOATING HEARTS FINALE ---
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
     let sparks = [];
@@ -619,9 +877,9 @@
       hearts.push({
         x: Math.random() * canvas.width,
         y: canvas.height + 20,
-        vy: 1.2 + Math.random() * 2.2,
+        vy: 1.3 + Math.random() * 2.2,
         vx: (Math.random() - 0.5) * 1.2,
-        size: 12 + Math.random() * 14,
+        size: 13 + Math.random() * 14,
         alpha: 0.95,
         swayPhase: Math.random() * Math.PI * 2,
         color: Math.random() > 0.4 ? '#fb7185' : '#fda4af'
@@ -651,7 +909,7 @@
       for (const s of sparks) {
         s.x += s.vx;
         s.y += s.vy;
-        s.vy += 0.06; // light gravity
+        s.vy += 0.06;
         s.alpha -= s.decay;
         ctx.save();
         ctx.globalAlpha = Math.max(0, s.alpha);
@@ -685,8 +943,8 @@
       setTimeout(() => spawnBurst(w * 0.75, h * 0.28), 220);
       setTimeout(() => spawnBurst(w * 0.5, h * 0.22), 450);
 
-      for (let i = 0; i < 28; i++) {
-        setTimeout(spawnHeart, i * 90);
+      for (let i = 0; i < 30; i++) {
+        setTimeout(spawnHeart, i * 85);
       }
 
       if (!animId) {
