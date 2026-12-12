@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+\<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -16,7 +16,7 @@
       --glow-1: rgba(251, 113, 133, 0.22); /* Soft pink ambient glow */
       --glow-2: rgba(192, 132, 252, 0.18); /* Soft lavender ambient glow */
 
-      --bg-heart-color: #fda4af; /* Floating background hearts */
+      --bg-heart-color: #fda4af;   /* Floating background hearts */
       --bg-sparkle-color: #fde68a; /* Twinkling background stars/sparkles */
 
       --card-bg: rgba(255, 251, 242, 0.97);
@@ -106,6 +106,33 @@
         opacity: 0.75;
         transform: scale(1.2) rotate(20deg);
       }
+    }
+
+    /* --- FLOATING MUSIC BUTTON --- */
+    .music-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 60;
+      background: rgba(36, 30, 68, 0.85);
+      backdrop-filter: blur(8px);
+      color: #ffe4e6;
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.95);
     }
 
     /* Fireworks & finale hearts canvas */
@@ -333,7 +360,7 @@
       border: 1px solid #cbd5e1;
     }
 
-    /* --- REASONS GRID (ALL BOXES) --- */
+    /* --- CARD GRIDS (ALL BOXES) --- */
     .reasons-header {
       text-align: center;
       margin-bottom: 18px;
@@ -423,7 +450,6 @@
       color: #e2e8f0;
     }
 
-    /* Subtle checkmark badge once opened at least once */
     .reason-box.seen {
       border-color: rgba(253, 164, 175, 0.48);
       background: rgba(58, 37, 78, 0.88);
@@ -486,6 +512,15 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
 
+    .spotlight-video {
+      width: 100%;
+      max-height: 320px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      background: #0f172a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
     .spotlight-emoji-box {
       width: 88px;
       height: 88px;
@@ -500,7 +535,7 @@
     }
 
     .spotlight-message {
-      font-size: clamp(1.12rem, 4.2vw, 1.35rem);
+      font-size: clamp(1.08rem, 4vw, 1.3rem);
       line-height: 1.65;
       color: #1e293b;
       margin-bottom: 24px;
@@ -522,7 +557,6 @@
       display: none !important;
     }
 
-    /* Mobile button stacking on very narrow screens */
     @media (max-width: 440px) {
       .btn-row {
         flex-direction: column-reverse;
@@ -550,6 +584,12 @@
   </style>
 </head>
 <body>
+
+  <!-- Optional Background Music (upload song.mp3 to your repo if using) -->
+  <audio id="bg-music" src="song.mp3" loop preload="none"></audio>
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()" aria-label="Toggle music">
+    🔇 Music Off
+  </button>
 
   <!-- Animated Cute Background Layer -->
   <div class="bg-decor" id="bg-decor" aria-hidden="true"></div>
@@ -592,7 +632,7 @@
           Thank you for the steady support, the laughter, the late conversations, and all the moments that made this year unforgettable to me.
         </p>
         <p>
-          Before we step into the new year, I put together little boxes of reasons why I adore you. Tap whichever ones catch your eye.
+          Before we step into the new year, I put together little boxes of reasons why I adore you, followed by some of our favorite memories together.
         </p>
         <p><strong>Always yours,</strong></p>
 
@@ -607,7 +647,6 @@
 
     <!-- 3. REASONS (GRID + SINGLE SPOTLIGHT VIEW) -->
     <section id="screen-reasons" class="screen">
-      <!-- All Boxes View -->
       <div id="reasons-grid-view">
         <div class="reasons-header">
           <!-- EDIT HERE -->
@@ -620,19 +659,43 @@
 
         <div class="btn-row" style="margin-top: 26px;">
           <button class="btn btn-soft" onclick="goToScreen('screen-letter')">← Back to Letter</button>
+          <button class="btn btn-primary" onclick="goToScreen('screen-memories')">
+            Memories Together →
+          </button>
+        </div>
+      </div>
+
+      <div id="reason-spotlight-view" class="spotlight-wrap hidden">
+        <div class="spotlight-card" id="spotlight-card"></div>
+      </div>
+    </section>
+
+    <!-- 4. MEMORIES TOGETHER (GRID + SINGLE SPOTLIGHT VIEW) -->
+    <section id="screen-memories" class="screen">
+      <div id="memories-grid-view">
+        <div class="reasons-header">
+          <!-- EDIT HERE -->
+          <h2>Memories Together</h2>
+          <p>Tap a box to view a picture or short clip with its story</p>
+          <div class="progress-pill" id="memories-progress-pill">0 opened</div>
+        </div>
+
+        <div class="reasons-grid" id="memories-grid"></div>
+
+        <div class="btn-row" style="margin-top: 26px;">
+          <button class="btn btn-soft" onclick="goToScreen('screen-reasons')">← Back to Reasons</button>
           <button class="btn btn-primary" onclick="goToScreen('screen-closing')">
             One Last Message →
           </button>
         </div>
       </div>
 
-      <!-- Single Box Spotlight View (hides other boxes while open) -->
-      <div id="reason-spotlight-view" class="spotlight-wrap hidden">
-        <div class="spotlight-card" id="spotlight-card"></div>
+      <div id="memory-spotlight-view" class="spotlight-wrap hidden">
+        <div class="spotlight-card" id="memory-spotlight-card"></div>
       </div>
     </section>
 
-    <!-- 4. CLOSING MESSAGE & FIREWORKS TRIGGER -->
+    <!-- 5. CLOSING MESSAGE & FIREWORKS TRIGGER -->
     <section id="screen-closing" class="screen">
       <div class="paper-card">
         <span class="finale-badge">End of the Year</span>
@@ -646,8 +709,8 @@
         </p>
 
         <div class="btn-row">
-          <button class="btn btn-soft-dark" onclick="goToScreen('screen-reasons')">
-            ← Back to Boxes
+          <button class="btn btn-soft-dark" onclick="goToScreen('screen-memories')">
+            ← Back to Memories
           </button>
           <button class="btn btn-primary" onclick="triggerFinale()">
             Celebrate With Fireworks &amp; Hearts ✨
@@ -660,9 +723,8 @@
   <script>
     /* =========================================================
        EDIT HERE: YOUR REASONS & OPTIONAL PHOTOS
-       To add a photo to any box:
-       1. Upload the photo to your GitHub repo (e.g., "pic1.jpg")
-       2. Add `photo: "pic1.jpg",` inside that item below!
+       To add a photo to a box: upload e.g. "pic1.jpg" to your repo
+       and add `photo: "pic1.jpg",` inside that item.
        ========================================================= */
     const REASONS = [
       { text: "The way you listen when I'm thinking out loud.", emoji: "🎧" },
@@ -680,8 +742,40 @@
     ];
 
     /* =========================================================
+       EDIT HERE: MEMORIES TOGETHER (PICTURES OR SHORT CLIPS)
+       Upload your images (.jpg/.png) or short clips (.mp4) to your
+       GitHub repo, then set `photo: "filename.jpg"` or
+       `video: "filename.mp4"` and write `description` below.
+       ========================================================= */
+    const MEMORIES = [
+      {
+        title: "Favorite Clip",
+        emoji: "🎬",
+        video: "clip1.mp4",
+        description: "Write the story or caption for this short clip underneath."
+      },
+      {
+        title: "Sweet Memory",
+        emoji: "📸",
+        photo: "memory1.jpg",
+        description: "Write what made this picture special to you."
+      },
+      {
+        title: "Late Talk",
+        emoji: "🌙",
+        photo: "memory2.jpg",
+        description: "Add a short note about this moment together."
+      },
+      {
+        title: "Looking Ahead",
+        emoji: "✨",
+        photo: "memory3.jpg",
+        description: "Write a favorite memory or something you look forward to next."
+      }
+    ];
+
+    /* =========================================================
        EDIT HERE: CUTE BACKGROUND DECORATIONS
-       Change counts or symbols (e.g., ['♥', '♡', '💕'] or ['✦', '✧', '⋆'])
        ========================================================= */
     const BG_CONFIG = {
       heartCount: 16,
@@ -718,15 +812,54 @@
     }
     initCuteBackground();
 
+    // --- BACKGROUND MUSIC ---
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let musicStarted = false;
+
+    function startMusicOnce() {
+      if (musicStarted || !bgMusic) return;
+      bgMusic.volume = 0.55;
+      bgMusic.play().then(() => {
+        musicStarted = true;
+        musicBtn.textContent = '🎵 Playing';
+      }).catch(() => {
+        // Ignore if file isn't uploaded yet or browser waits for direct button tap
+      });
+    }
+
+    function toggleMusic() {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        bgMusic.volume = 0.55;
+        bgMusic.play().then(() => {
+          musicStarted = true;
+          musicBtn.textContent = '🎵 Playing';
+        }).catch(() => {
+          musicBtn.textContent = '⚠️ No song.mp3';
+        });
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = '🔇 Paused';
+      }
+    }
+
     // --- SCREEN NAVIGATION ---
     function goToScreen(targetId) {
+      startMusicOnce();
+
+      const activeVideo = memSpotlightCard ? memSpotlightCard.querySelector('video') : null;
+      if (activeVideo) activeVideo.pause();
+
       const current = document.querySelector('.screen.active');
       const next = document.getElementById(targetId);
       if (!next || current === next) return;
 
-      // Always reset spotlight view to the grid when entering reasons
       if (targetId === 'screen-reasons') {
         closeSpotlight();
+      }
+      if (targetId === 'screen-memories') {
+        closeMemorySpotlight();
       }
 
       if (current) {
@@ -801,7 +934,7 @@
       let mediaHtml = `<div class="spotlight-emoji-box">${item.emoji || '❤️'}</div>`;
       if (item.photo) {
         mediaHtml = `
-          <img class="spotlight-photo" src="${item.photo}" alt="Memory ${index + 1}"
+          <img class="spotlight-photo" src="${item.photo}" alt="Reason ${index + 1}"
             onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${item.emoji || '❤️'}</div>';" />
         `;
       }
@@ -824,10 +957,8 @@
         </div>
       `;
 
-      // Hide the grid and show only this box
       gridView.classList.add('hidden');
       spotlightView.classList.remove('hidden');
-      // Re-trigger pop animation when switching between Previous/Next
       spotlightView.style.animation = 'none';
       spotlightView.offsetHeight;
       spotlightView.style.animation = '';
@@ -837,6 +968,98 @@
     function closeSpotlight() {
       spotlightView.classList.add('hidden');
       gridView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- MEMORIES TOGETHER GRID & SINGLE SPOTLIGHT LOGIC ---
+    const memGrid = document.getElementById('memories-grid');
+    const memGridView = document.getElementById('memories-grid-view');
+    const memSpotlightView = document.getElementById('memory-spotlight-view');
+    const memSpotlightCard = document.getElementById('memory-spotlight-card');
+    const memProgressPill = document.getElementById('memories-progress-pill');
+
+    const seenMemories = new Set();
+    const memBoxElements = [];
+
+    function updateMemoryProgress() {
+      memProgressPill.textContent = `${seenMemories.size} of ${MEMORIES.length} opened`;
+    }
+
+    MEMORIES.forEach((mem, index) => {
+      const box = document.createElement('div');
+      box.className = 'reason-box';
+      box.setAttribute('role', 'button');
+      box.setAttribute('tabindex', '0');
+      box.innerHTML = `
+        <span class="box-icon">${mem.emoji || '🎞️'}</span>
+        <span class="num">Memory #${index + 1}</span>
+        <span class="closed-label">${mem.title || 'Tap to view'}</span>
+      `;
+
+      box.addEventListener('click', () => openMemorySpotlight(index));
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openMemorySpotlight(index);
+        }
+      });
+
+      memGrid.appendChild(box);
+      memBoxElements.push(box);
+    });
+
+    updateMemoryProgress();
+
+    function openMemorySpotlight(index) {
+      const mem = MEMORIES[index];
+      seenMemories.add(index);
+      memBoxElements[index].classList.add('seen');
+      updateMemoryProgress();
+
+      let mediaHtml = `<div class="spotlight-emoji-box">${mem.emoji || '🎞️'}</div>`;
+      if (mem.video) {
+        mediaHtml = `
+          <video class="spotlight-video" src="${mem.video}" controls playsinline preload="metadata"></video>
+        `;
+      } else if (mem.photo) {
+        mediaHtml = `
+          <img class="spotlight-photo" src="${mem.photo}" alt="${mem.title || 'Memory ' + (index + 1)}"
+            onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${mem.emoji || '📸'}</div>';" />
+        `;
+      }
+
+      const prevIdx = (index - 1 + MEMORIES.length) % MEMORIES.length;
+      const nextIdx = (index + 1) % MEMORIES.length;
+
+      memSpotlightCard.innerHTML = `
+        <span class="spotlight-tag">Memory #${index + 1} of ${MEMORIES.length}${mem.title ? ' · ' + mem.title : ''}</span>
+        ${mediaHtml}
+        <p class="spotlight-message">${mem.description}</p>
+        <div class="spotlight-controls">
+          <button class="btn btn-primary" onclick="closeMemorySpotlight()">
+            ← Back to All Memories
+          </button>
+          <div class="spotlight-nav-pair">
+            <button class="btn btn-soft-dark" onclick="openMemorySpotlight(${prevIdx})">‹ Previous</button>
+            <button class="btn btn-soft-dark" onclick="openMemorySpotlight(${nextIdx})">Next ›</button>
+          </div>
+        </div>
+      `;
+
+      memGridView.classList.add('hidden');
+      memSpotlightView.classList.remove('hidden');
+      memSpotlightView.style.animation = 'none';
+      memSpotlightView.offsetHeight;
+      memSpotlightView.style.animation = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMemorySpotlight() {
+      const activeVideo = memSpotlightCard.querySelector('video');
+      if (activeVideo) activeVideo.pause();
+
+      memSpotlightView.classList.add('hidden');
+      memGridView.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
