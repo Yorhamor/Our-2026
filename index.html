@@ -1,23 +1,19 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Our 2026 — For You</title>
   <style>
-    /* =========================================================
-       EDIT HERE: BACKGROUND & THEME COLORS
-       Change any hex code below to restyle the whole page!
-       ========================================================= */
     :root {
-      --bg-top: #231942;        /* Deep twilight plum */
-      --bg-mid: #16132b;        /* Midnight indigo */
-      --bg-bottom: #0b0918;     /* Deep night base */
-      --glow-1: rgba(251, 113, 133, 0.22); /* Soft pink ambient glow */
-      --glow-2: rgba(192, 132, 252, 0.18); /* Soft lavender ambient glow */
+      --bg-top: #231942;
+      --bg-mid: #16132b;
+      --bg-bottom: #0b0918;
+      --glow-1: rgba(251, 113, 133, 0.22);
+      --glow-2: rgba(192, 132, 252, 0.18);
 
-      --bg-heart-color: #fda4af;   /* Floating background hearts */
-      --bg-sparkle-color: #fde68a; /* Twinkling background stars/sparkles */
+      --bg-heart-color: #fda4af;
+      --bg-sparkle-color: #fde68a;
 
       --card-bg: rgba(255, 251, 242, 0.97);
       --ink: #1e293b;
@@ -54,7 +50,6 @@
       overflow-x: hidden;
     }
 
-    /* --- CUTE ANIMATED BACKGROUND LAYER --- */
     .bg-decor {
       position: fixed;
       inset: 0;
@@ -74,20 +69,10 @@
     }
 
     @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.38;
-      }
-      85% {
-        opacity: 0.32;
-      }
-      100% {
-        transform: translateY(-110vh) translateX(24px) rotate(18deg) scale(1.1);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.38; }
+      85% { opacity: 0.32; }
+      100% { transform: translateY(-110vh) translateX(24px) rotate(18deg) scale(1.1); opacity: 0; }
     }
 
     .bg-sparkle {
@@ -98,17 +83,10 @@
     }
 
     @keyframes twinkle {
-      0%, 100% {
-        opacity: 0.12;
-        transform: scale(0.75) rotate(0deg);
-      }
-      50% {
-        opacity: 0.75;
-        transform: scale(1.2) rotate(20deg);
-      }
+      0%, 100% { opacity: 0.12; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 0.75; transform: scale(1.2) rotate(20deg); }
     }
 
-    /* --- FLOATING MUSIC BUTTON --- */
     .music-btn {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -128,14 +106,11 @@
       align-items: center;
       gap: 6px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: transform 0.16s ease, background-color 0.2s ease;
+      transition: transform 0.16s ease;
     }
 
-    .music-btn:active {
-      transform: scale(0.95);
-    }
+    .music-btn:active { transform: scale(0.95); }
 
-    /* Fireworks & finale hearts canvas */
     #fx-canvas {
       position: fixed;
       inset: 0;
@@ -159,21 +134,10 @@
       transition: opacity 0.38s ease, transform 0.38s ease;
     }
 
-    .screen.active {
-      display: block;
-    }
+    .screen.active { display: block; }
+    .screen.visible { opacity: 1; transform: translateY(0); }
+    .screen.fading-out { opacity: 0; transform: translateY(-10px); }
 
-    .screen.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .screen.fading-out {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-
-    /* --- 1. OPENING SCREEN --- */
     .opening-box {
       min-height: 76dvh;
       display: flex;
@@ -219,17 +183,8 @@
       border-radius: 0 18px 0 18px;
     }
 
-    .leaf.l {
-      bottom: 42px;
-      left: 30px;
-      transform: rotate(-18deg);
-    }
-
-    .leaf.r {
-      bottom: 28px;
-      right: 30px;
-      transform: scaleX(-1) rotate(-18deg);
-    }
+    .leaf.l { bottom: 42px; left: 30px; transform: rotate(-18deg); }
+    .leaf.r { bottom: 28px; right: 30px; transform: scaleX(-1) rotate(-18deg); }
 
     .bloom {
       position: absolute;
@@ -280,7 +235,6 @@
     .greeting {
       font-size: clamp(2rem, 7vw, 3.1rem);
       font-weight: normal;
-      letter-spacing: 0.4px;
       margin-bottom: 10px;
       color: #fff1f2;
     }
@@ -289,10 +243,8 @@
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 0.92rem;
       color: #cbd5e1;
-      letter-spacing: 0.4px;
     }
 
-    /* --- LETTER & FINAL CARD --- */
     .paper-card {
       background: var(--card-bg);
       color: var(--ink);
@@ -308,10 +260,7 @@
       margin-bottom: 14px;
     }
 
-    .paper-card p {
-      margin-bottom: 14px;
-      font-size: clamp(0.98rem, 3.6vw, 1.05rem);
-    }
+    .paper-card p { margin-bottom: 14px; font-size: clamp(0.98rem, 3.6vw, 1.05rem); }
 
     .btn-row {
       margin-top: 22px;
@@ -331,52 +280,17 @@
       font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.16s ease, background-color 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent-dark); color: #fff; box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35); }
+    .btn-soft { background: rgba(255, 255, 255, 0.14); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.24); }
+    .btn-soft-dark { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
 
-    .btn-primary {
-      background: var(--accent-dark);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
-    }
-
-    .btn-primary:hover {
-      background: #be123c;
-    }
-
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.14);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-
-    .btn-soft-dark {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-    }
-
-    /* --- CARD GRIDS (ALL BOXES) --- */
-    .reasons-header {
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .reasons-header h2 {
-      font-size: clamp(1.45rem, 5vw, 2rem);
-      margin-bottom: 6px;
-      color: #ffe4e6;
-    }
-
-    .reasons-header p {
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
+    .reasons-header { text-align: center; margin-bottom: 18px; }
+    .reasons-header h2 { font-size: clamp(1.45rem, 5vw, 2rem); margin-bottom: 6px; color: #ffe4e6; }
+    .reasons-header p { font-family: system-ui, -apple-system, sans-serif; font-size: 0.9rem; color: #cbd5e1; }
 
     .progress-pill {
       display: inline-block;
@@ -397,10 +311,7 @@
     }
 
     @media (min-width: 540px) {
-      .reasons-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
+      .reasons-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
     }
 
     .reason-box {
@@ -416,68 +327,20 @@
       justify-content: center;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
       font-family: system-ui, -apple-system, sans-serif;
       position: relative;
     }
 
-    .reason-box:hover {
-      transform: translateY(-2px);
-      background: var(--box-hover);
-      border-color: rgba(251, 113, 133, 0.55);
-    }
+    .reason-box .box-icon { font-size: 1.35rem; margin-bottom: 6px; }
+    .reason-box .num { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #fda4af; margin-bottom: 4px; }
+    .reason-box .closed-label { font-size: 0.86rem; color: #e2e8f0; }
+    .reason-box.seen { border-color: rgba(253, 164, 175, 0.48); background: rgba(58, 37, 78, 0.88); }
+    .reason-box.seen::after { content: "♥"; position: absolute; top: 10px; right: 12px; font-size: 0.85rem; color: #fb7185; }
 
-    .reason-box:active {
-      transform: scale(0.97);
-    }
-
-    .reason-box .box-icon {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
-
-    .reason-box .num {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #fda4af;
-      margin-bottom: 4px;
-    }
-
-    .reason-box .closed-label {
-      font-size: 0.86rem;
-      color: #e2e8f0;
-    }
-
-    .reason-box.seen {
-      border-color: rgba(253, 164, 175, 0.48);
-      background: rgba(58, 37, 78, 0.88);
-    }
-
-    .reason-box.seen::after {
-      content: "♥";
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 0.85rem;
-      color: #fb7185;
-    }
-
-    /* --- SINGLE SPOTLIGHT BOX POPUP --- */
-    .spotlight-wrap {
-      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
+    .spotlight-wrap { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: scale(0.92) translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .spotlight-card {
@@ -503,70 +366,17 @@
       margin-bottom: 16px;
     }
 
-    .spotlight-photo {
-      width: 100%;
-      max-height: 300px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .spotlight-video {
-      width: 100%;
-      max-height: 320px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-      background: #0f172a;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-    }
-
+    .spotlight-photo { width: 100%; max-height: 300px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
+    .spotlight-video { width: 100%; max-height: 320px; border-radius: 14px; margin-bottom: 18px; background: #0f172a; }
     .spotlight-emoji-box {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 18px;
-      border-radius: 22px;
+      width: 88px; height: 88px; margin: 0 auto 18px; border-radius: 22px;
       background: linear-gradient(135deg, #ffe4e6, #fef3c7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.6rem;
-      box-shadow: 0 8px 20px rgba(251, 113, 133, 0.18);
+      display: flex; align-items: center; justify-content: center; font-size: 2.6rem;
     }
-
-    .spotlight-message {
-      font-size: clamp(1.08rem, 4vw, 1.3rem);
-      line-height: 1.65;
-      color: #1e293b;
-      margin-bottom: 24px;
-    }
-
-    .spotlight-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .spotlight-nav-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 440px) {
-      .btn-row {
-        flex-direction: column-reverse;
-        align-items: stretch;
-      }
-      .btn-row .btn {
-        width: 100%;
-        text-align: center;
-      }
-    }
+    .spotlight-message { font-size: clamp(1.08rem, 4vw, 1.3rem); line-height: 1.65; color: #1e293b; margin-bottom: 24px; }
+    .spotlight-controls { display: flex; flex-direction: column; gap: 10px; }
+    .spotlight-nav-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hidden { display: none !important; }
 
     .finale-badge {
       display: inline-block;
@@ -585,20 +395,16 @@
 </head>
 <body>
 
-  <!-- Optional Background Music (upload song.mp3 to your repo if using) -->
-  <audio id="bg-music" src="fallinginlovewithyou.m4a" loop preload="none"></audio>
+  <!-- Background Music -->
+  <audio id="bg-music" src="fallinginlovewithyou.m4a" loop preload="auto"></audio>
   <button class="music-btn" id="music-btn" onclick="toggleMusic()" aria-label="Toggle music">
-    🔇 Music Off
+    🔇 Tap for Music
   </button>
 
-  <!-- Animated Cute Background Layer -->
   <div class="bg-decor" id="bg-decor" aria-hidden="true"></div>
-
-  <!-- Fireworks & Finale Hearts Layer -->
   <canvas id="fx-canvas"></canvas>
 
   <main class="stage">
-    <!-- 1. OPENING -->
     <section id="screen-opening" class="screen active visible">
       <div class="opening-box" onclick="goToScreen('screen-letter')" role="button" tabindex="0">
         <div class="flower" aria-hidden="true">
@@ -606,12 +412,8 @@
           <div class="leaf l"></div>
           <div class="leaf r"></div>
           <div class="bloom">
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
             <div class="flower-center"></div>
           </div>
         </div>
@@ -620,112 +422,71 @@
       </div>
     </section>
 
-    <!-- 2. LETTER -->
     <section id="screen-letter" class="screen">
       <div class="paper-card">
-        <!-- EDIT HERE: Customize your letter -->
         <h2>For You, This December</h2>
-        <p>
-          As we wrap up the final month of the year, I wanted to make something small and personal just for you.
-        </p>
-        <p>
-          Thank you for the steady support, the laughter, the late conversations, and all the moments that made this year unforgettable to me.
-        </p>
-        <p>
-          Before we step into the new year, I put together little boxes of reasons why I adore you, followed by some of our favorite memories together.
-        </p>
+        <p>As we wrap up the final month of the year, I wanted to make something small and personal just for you.</p>
+        <p>Thank you for the steady support, the laughter, the late conversations, and all the moments that made this year unforgettable to me.</p>
+        <p>Before we step into the new year, I put together little boxes of reasons why I adore you, followed by some of our favorite memories together.</p>
         <p><strong>Always yours,</strong></p>
-
         <div class="btn-row">
           <button class="btn btn-soft-dark" onclick="goToScreen('screen-opening')">← Back</button>
-          <button class="btn btn-primary" onclick="goToScreen('screen-reasons')">
-            Reasons Why I Adore You →
-          </button>
+          <button class="btn btn-primary" onclick="goToScreen('screen-reasons')">Reasons Why I Adore You →</button>
         </div>
       </div>
     </section>
 
-    <!-- 3. REASONS (GRID + SINGLE SPOTLIGHT VIEW) -->
     <section id="screen-reasons" class="screen">
       <div id="reasons-grid-view">
         <div class="reasons-header">
-          <!-- EDIT HERE -->
           <h2>Reasons Why I Adore You</h2>
           <p>Tap a box to open it one at a time</p>
           <div class="progress-pill" id="progress-pill">0 opened</div>
         </div>
-
         <div class="reasons-grid" id="reasons-grid"></div>
-
         <div class="btn-row" style="margin-top: 26px;">
           <button class="btn btn-soft" onclick="goToScreen('screen-letter')">← Back to Letter</button>
-          <button class="btn btn-primary" onclick="goToScreen('screen-memories')">
-            Memories Together →
-          </button>
+          <button class="btn btn-primary" onclick="goToScreen('screen-memories')">Memories Together →</button>
         </div>
       </div>
-
       <div id="reason-spotlight-view" class="spotlight-wrap hidden">
         <div class="spotlight-card" id="spotlight-card"></div>
       </div>
     </section>
 
-    <!-- 4. MEMORIES TOGETHER (GRID + SINGLE SPOTLIGHT VIEW) -->
     <section id="screen-memories" class="screen">
       <div id="memories-grid-view">
         <div class="reasons-header">
-          <!-- EDIT HERE -->
           <h2>Memories Together</h2>
           <p>Tap a box to view a picture or short clip with its story</p>
           <div class="progress-pill" id="memories-progress-pill">0 opened</div>
         </div>
-
         <div class="reasons-grid" id="memories-grid"></div>
-
         <div class="btn-row" style="margin-top: 26px;">
           <button class="btn btn-soft" onclick="goToScreen('screen-reasons')">← Back to Reasons</button>
-          <button class="btn btn-primary" onclick="goToScreen('screen-closing')">
-            One Last Message →
-          </button>
+          <button class="btn btn-primary" onclick="goToScreen('screen-closing')">One Last Message →</button>
         </div>
       </div>
-
       <div id="memory-spotlight-view" class="spotlight-wrap hidden">
         <div class="spotlight-card" id="memory-spotlight-card"></div>
       </div>
     </section>
 
-    <!-- 5. CLOSING MESSAGE & FIREWORKS TRIGGER -->
     <section id="screen-closing" class="screen">
       <div class="paper-card">
         <span class="finale-badge">End of the Year</span>
-        <!-- EDIT HERE: Your final message -->
         <h2>Here’s to Us</h2>
-        <p>
-          No matter what the next chapter brings, I’m so grateful to share it with you. Thank you for being someone I can look up to, laugh with, and count on.
-        </p>
-        <p>
-          Wishing you peace, strength, and good things ahead as we close out the year together.
-        </p>
-
+        <p>No matter what the next chapter brings, I’m so grateful to share it with you. Thank you for being someone I can look up to, laugh with, and count on.</p>
+        <p>Wishing you peace, strength, and good things ahead as we close out the year together.</p>
         <div class="btn-row">
-          <button class="btn btn-soft-dark" onclick="goToScreen('screen-memories')">
-            ← Back to Memories
-          </button>
-          <button class="btn btn-primary" onclick="triggerFinale()">
-            Celebrate With Fireworks &amp; Hearts ✨
-          </button>
+          <button class="btn btn-soft-dark" onclick="goToScreen('screen-memories')">← Back to Memories</button>
+          <button class="btn btn-primary" onclick="triggerFinale()">Celebrate With Fireworks &amp; Hearts ✨</button>
         </div>
       </div>
     </section>
   </main>
 
   <script>
-    /* =========================================================
-       EDIT HERE: YOUR REASONS & OPTIONAL PHOTOS
-       To add a photo to a box: upload e.g. "pic1.jpg" to your repo
-       and add `photo: "pic1.jpg",` inside that item.
-       ========================================================= */
     const REASONS = [
       { text: "The way you listen when I'm thinking out loud.", emoji: "🎧" },
       { text: "Your drive and how seriously you go after what matters to you.", emoji: "🔥" },
@@ -741,42 +502,13 @@
       { text: "Everything we're still going to build together.", emoji: "🚀" }
     ];
 
-    /* =========================================================
-       EDIT HERE: MEMORIES TOGETHER (PICTURES OR SHORT CLIPS)
-       Upload your images (.jpg/.png) or short clips (.mp4) to your
-       GitHub repo, then set `photo: "filename.jpg"` or
-       `video: "filename.mp4"` and write `description` below.
-       ========================================================= */
     const MEMORIES = [
-      {
-        title: "Favorite Clip",
-        emoji: "🎬",
-        video: "clip1.mp4",
-        description: "Write the story or caption for this short clip underneath."
-      },
-      {
-        title: "Sweet Memory",
-        emoji: "📸",
-        photo: "babykohehe.jpg",
-        description: "Write what made this picture special to you."
-      },
-      {
-        title: "Late Talk",
-        emoji: "🌙",
-        photo: "memory2.jpg",
-        description: "Add a short note about this moment together."
-      },
-      {
-        title: "Looking Ahead",
-        emoji: "✨",
-        photo: "memory3.jpg",
-        description: "Write a favorite memory or something you look forward to next."
-      }
+      { title: "Favorite Clip", emoji: "🎬", video: "clip1.mp4", description: "Write the story or caption for this short clip underneath." },
+      { title: "Sweet Memory", emoji: "📸", photo: "babykohehe.jpg", description: "Write what made this picture special to you." },
+      { title: "Late Talk", emoji: "🌙", photo: "memory2.jpg", description: "Add a short note about this moment together." },
+      { title: "Looking Ahead", emoji: "✨", photo: "memory3.jpg", description: "Write a favorite memory or something you look forward to next." }
     ];
 
-    /* =========================================================
-       EDIT HERE: CUTE BACKGROUND DECORATIONS
-       ========================================================= */
     const BG_CONFIG = {
       heartCount: 16,
       sparkleCount: 22,
@@ -784,9 +516,8 @@
       sparkleSymbols: ['✦', '✧', '⋆', '·']
     };
 
-    function initCuteBackground() {
+    (function initCuteBackground() {
       const decor = document.getElementById('bg-decor');
-
       for (let i = 0; i < BG_CONFIG.heartCount; i++) {
         const el = document.createElement('span');
         el.className = 'bg-heart';
@@ -797,7 +528,6 @@
         el.style.animationDelay = `${-Math.random() * 18}s`;
         decor.appendChild(el);
       }
-
       for (let i = 0; i < BG_CONFIG.sparkleCount; i++) {
         const el = document.createElement('span');
         el.className = 'bg-sparkle';
@@ -809,13 +539,15 @@
         el.style.animationDelay = `${-Math.random() * 4}s`;
         decor.appendChild(el);
       }
-    }
-    initCuteBackground();
+    })();
 
-    // --- BACKGROUND MUSIC ---
     const bgMusic = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-btn');
     let musicStarted = false;
+
+    bgMusic.addEventListener('error', () => {
+      musicBtn.textContent = '⚠️ Audio error';
+    });
 
     function startMusicOnce() {
       if (musicStarted || !bgMusic) return;
@@ -823,9 +555,7 @@
       bgMusic.play().then(() => {
         musicStarted = true;
         musicBtn.textContent = '🎵 Playing';
-      }).catch(() => {
-        // Ignore if file isn't uploaded yet or browser waits for direct button tap
-      });
+      }).catch(() => {});
     }
 
     function toggleMusic() {
@@ -835,8 +565,9 @@
         bgMusic.play().then(() => {
           musicStarted = true;
           musicBtn.textContent = '🎵 Playing';
-        }).catch(() => {
-          musicBtn.textContent = '⚠️ No song.mp3';
+        }).catch((err) => {
+          console.error('Audio play failed:', err);
+          musicBtn.textContent = '⚠️ Play blocked';
         });
       } else {
         bgMusic.pause();
@@ -844,10 +575,8 @@
       }
     }
 
-    // --- SCREEN NAVIGATION ---
     function goToScreen(targetId) {
       startMusicOnce();
-
       const activeVideo = memSpotlightCard ? memSpotlightCard.querySelector('video') : null;
       if (activeVideo) activeVideo.pause();
 
@@ -855,12 +584,8 @@
       const next = document.getElementById(targetId);
       if (!next || current === next) return;
 
-      if (targetId === 'screen-reasons') {
-        closeSpotlight();
-      }
-      if (targetId === 'screen-memories') {
-        closeMemorySpotlight();
-      }
+      if (targetId === 'screen-reasons') closeSpotlight();
+      if (targetId === 'screen-memories') closeMemorySpotlight();
 
       if (current) {
         current.classList.remove('visible');
@@ -876,21 +601,15 @@
 
     function showNext(next) {
       next.classList.add('active');
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          next.classList.add('visible');
-        });
-      });
+      requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('visible')));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- REASONS GRID & SINGLE SPOTLIGHT LOGIC ---
     const grid = document.getElementById('reasons-grid');
     const gridView = document.getElementById('reasons-grid-view');
     const spotlightView = document.getElementById('reason-spotlight-view');
     const spotlightCard = document.getElementById('spotlight-card');
     const progressPill = document.getElementById('progress-pill');
-
     const seenSet = new Set();
     const boxElements = [];
 
@@ -903,24 +622,11 @@
       box.className = 'reason-box';
       box.setAttribute('role', 'button');
       box.setAttribute('tabindex', '0');
-      box.innerHTML = `
-        <span class="box-icon">💌</span>
-        <span class="num">Reason #${index + 1}</span>
-        <span class="closed-label">Tap to open</span>
-      `;
-
+      box.innerHTML = `<span class="box-icon">💌</span><span class="num">Reason #${index + 1}</span><span class="closed-label">Tap to open</span>`;
       box.addEventListener('click', () => openSpotlight(index));
-      box.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openSpotlight(index);
-        }
-      });
-
       grid.appendChild(box);
       boxElements.push(box);
     });
-
     updateProgress();
 
     function openSpotlight(index) {
@@ -931,13 +637,9 @@
       boxElements[index].querySelector('.closed-label').textContent = 'Tap to read again';
       updateProgress();
 
-      let mediaHtml = `<div class="spotlight-emoji-box">${item.emoji || '❤️'}</div>`;
-      if (item.photo) {
-        mediaHtml = `
-          <img class="spotlight-photo" src="${item.photo}" alt="Reason ${index + 1}"
-            onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${item.emoji || '❤️'}</div>';" />
-        `;
-      }
+      const mediaHtml = item.photo
+        ? `<img class="spotlight-photo" src="${item.photo}" alt="Reason ${index + 1}" onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${item.emoji || '❤️'}</div>';" />`
+        : `<div class="spotlight-emoji-box">${item.emoji || '❤️'}</div>`;
 
       const prevIndex = (index - 1 + REASONS.length) % REASONS.length;
       const nextIndex = (index + 1) % REASONS.length;
@@ -947,21 +649,15 @@
         ${mediaHtml}
         <p class="spotlight-message">${item.text}</p>
         <div class="spotlight-controls">
-          <button class="btn btn-primary" onclick="closeSpotlight()">
-            ← Back to All Boxes
-          </button>
+          <button class="btn btn-primary" onclick="closeSpotlight()">← Back to All Boxes</button>
           <div class="spotlight-nav-pair">
             <button class="btn btn-soft-dark" onclick="openSpotlight(${prevIndex})">‹ Previous</button>
             <button class="btn btn-soft-dark" onclick="openSpotlight(${nextIndex})">Next ›</button>
           </div>
         </div>
       `;
-
       gridView.classList.add('hidden');
       spotlightView.classList.remove('hidden');
-      spotlightView.style.animation = 'none';
-      spotlightView.offsetHeight;
-      spotlightView.style.animation = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -971,13 +667,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- MEMORIES TOGETHER GRID & SINGLE SPOTLIGHT LOGIC ---
     const memGrid = document.getElementById('memories-grid');
     const memGridView = document.getElementById('memories-grid-view');
     const memSpotlightView = document.getElementById('memory-spotlight-view');
     const memSpotlightCard = document.getElementById('memory-spotlight-card');
     const memProgressPill = document.getElementById('memories-progress-pill');
-
     const seenMemories = new Set();
     const memBoxElements = [];
 
@@ -990,24 +684,11 @@
       box.className = 'reason-box';
       box.setAttribute('role', 'button');
       box.setAttribute('tabindex', '0');
-      box.innerHTML = `
-        <span class="box-icon">${mem.emoji || '🎞️'}</span>
-        <span class="num">Memory #${index + 1}</span>
-        <span class="closed-label">${mem.title || 'Tap to view'}</span>
-      `;
-
+      box.innerHTML = `<span class="box-icon">${mem.emoji || '🎞️'}</span><span class="num">Memory #${index + 1}</span><span class="closed-label">${mem.title || 'Tap to view'}</span>`;
       box.addEventListener('click', () => openMemorySpotlight(index));
-      box.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openMemorySpotlight(index);
-        }
-      });
-
       memGrid.appendChild(box);
       memBoxElements.push(box);
     });
-
     updateMemoryProgress();
 
     function openMemorySpotlight(index) {
@@ -1018,14 +699,9 @@
 
       let mediaHtml = `<div class="spotlight-emoji-box">${mem.emoji || '🎞️'}</div>`;
       if (mem.video) {
-        mediaHtml = `
-          <video class="spotlight-video" src="${mem.video}" controls playsinline preload="metadata"></video>
-        `;
+        mediaHtml = `<video class="spotlight-video" src="${mem.video}" controls playsinline preload="metadata"></video>`;
       } else if (mem.photo) {
-        mediaHtml = `
-          <img class="spotlight-photo" src="${mem.photo}" alt="${mem.title || 'Memory ' + (index + 1)}"
-            onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${mem.emoji || '📸'}</div>';" />
-        `;
+        mediaHtml = `<img class="spotlight-photo" src="${mem.photo}" alt="${mem.title || 'Memory ' + (index + 1)}" onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${mem.emoji || '📸'}</div>';" />`;
       }
 
       const prevIdx = (index - 1 + MEMORIES.length) % MEMORIES.length;
@@ -1036,34 +712,26 @@
         ${mediaHtml}
         <p class="spotlight-message">${mem.description}</p>
         <div class="spotlight-controls">
-          <button class="btn btn-primary" onclick="closeMemorySpotlight()">
-            ← Back to All Memories
-          </button>
+          <button class="btn btn-primary" onclick="closeMemorySpotlight()">← Back to All Memories</button>
           <div class="spotlight-nav-pair">
             <button class="btn btn-soft-dark" onclick="openMemorySpotlight(${prevIdx})">‹ Previous</button>
             <button class="btn btn-soft-dark" onclick="openMemorySpotlight(${nextIdx})">Next ›</button>
           </div>
         </div>
       `;
-
       memGridView.classList.add('hidden');
       memSpotlightView.classList.remove('hidden');
-      memSpotlightView.style.animation = 'none';
-      memSpotlightView.offsetHeight;
-      memSpotlightView.style.animation = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function closeMemorySpotlight() {
       const activeVideo = memSpotlightCard.querySelector('video');
       if (activeVideo) activeVideo.pause();
-
       memSpotlightView.classList.add('hidden');
       memGridView.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- FIREWORKS & FLOATING HEARTS FINALE ---
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
     let sparks = [];
@@ -1084,8 +752,7 @@
         const angle = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
         const speed = 2 + Math.random() * 5;
         sparks.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 1,
@@ -1127,13 +794,9 @@
 
     function loopFx() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       sparks = sparks.filter((s) => s.alpha > 0.02);
       for (const s of sparks) {
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vy += 0.06;
-        s.alpha -= s.decay;
+        s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.alpha -= s.decay;
         ctx.save();
         ctx.globalAlpha = Math.max(0, s.alpha);
         ctx.fillStyle = s.color;
@@ -1142,7 +805,6 @@
         ctx.fill();
         ctx.restore();
       }
-
       hearts = hearts.filter((h) => h.y > -40 && h.alpha > 0.02);
       for (const h of hearts) {
         h.swayPhase += 0.04;
@@ -1151,28 +813,16 @@
         if (h.y < canvas.height * 0.25) h.alpha -= 0.012;
         drawHeart(h.x, h.y, h.size, h.color, h.alpha);
       }
-
-      if (sparks.length > 0 || hearts.length > 0) {
-        animId = requestAnimationFrame(loopFx);
-      } else {
-        animId = null;
-      }
+      animId = (sparks.length > 0 || hearts.length > 0) ? requestAnimationFrame(loopFx) : null;
     }
 
     function triggerFinale() {
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = canvas.width, h = canvas.height;
       spawnBurst(w * 0.25, h * 0.32);
       setTimeout(() => spawnBurst(w * 0.75, h * 0.28), 220);
       setTimeout(() => spawnBurst(w * 0.5, h * 0.22), 450);
-
-      for (let i = 0; i < 30; i++) {
-        setTimeout(spawnHeart, i * 85);
-      }
-
-      if (!animId) {
-        animId = requestAnimationFrame(loopFx);
-      }
+      for (let i = 0; i < 30; i++) setTimeout(spawnHeart, i * 85);
+      if (!animId) animId = requestAnimationFrame(loopFx);
     }
   </script>
 </body>
