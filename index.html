@@ -138,7 +138,7 @@
     .screen.visible { opacity: 1; transform: translateY(0); }
     .screen.fading-out { opacity: 0; transform: translateY(-10px); }
 
-    /* --- 1. OPENING & GLOWING BOUQUET --- */
+    /* --- 1. OPENING: TULIP BOUQUET + ENVELOPE --- */
     .opening-box {
       min-height: 76dvh;
       display: flex;
@@ -153,124 +153,175 @@
 
     .bouquet {
       position: relative;
-      width: 196px;
-      height: 196px;
-      margin-bottom: 18px;
-      transform-origin: bottom center;
-      animation: bouquetSway 4.2s ease-in-out infinite;
+      width: 230px;
+      height: 255px;
+      margin-bottom: 16px;
+      animation: bouquetFloat 4s ease-in-out infinite;
     }
 
-    @keyframes bouquetSway {
-      0%, 100% { transform: rotate(-2.5deg); }
-      50% { transform: rotate(2.5deg); }
+    @keyframes bouquetFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
     }
 
     .bouquet-glow {
       position: absolute;
-      inset: 14px 20px 28px;
+      inset: 16px 22px 44px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(251, 113, 133, 0.52) 0%, rgba(250, 204, 21, 0.22) 45%, transparent 74%);
-      filter: blur(14px);
+      background: radial-gradient(circle, rgba(251, 113, 133, 0.45) 0%, rgba(244, 114, 182, 0.2) 48%, transparent 75%);
+      filter: blur(18px);
       animation: glowPulse 3.4s ease-in-out infinite;
       pointer-events: none;
     }
 
     @keyframes glowPulse {
-      0%, 100% { transform: scale(0.95); opacity: 0.78; }
-      50% { transform: scale(1.12); opacity: 1; }
+      0%, 100% { transform: scale(0.95); opacity: 0.72; }
+      50% { transform: scale(1.1); opacity: 1; }
     }
 
-    .b-stem {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      width: 6px;
-      height: 92px;
-      background: linear-gradient(to top, #10b981, var(--stem));
-      border-radius: 999px;
-      transform-origin: bottom center;
-    }
-    .b-stem.s1 { transform: translateX(-50%) rotate(-18deg); height: 84px; }
-    .b-stem.s2 { transform: translateX(-50%) rotate(0deg); height: 96px; }
-    .b-stem.s3 { transform: translateX(-50%) rotate(18deg); height: 84px; }
-
-    .b-wrap {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 74px;
-      height: 54px;
-      transform: translateX(-50%);
-      background: linear-gradient(160deg, rgba(255, 228, 230, 0.92), rgba(253, 164, 175, 0.72));
-      clip-path: polygon(10% 0%, 90% 0%, 72% 100%, 28% 100%);
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
-      box-shadow: 0 8px 20px rgba(251, 113, 133, 0.28);
-    }
-
-    .b-ribbon {
+    .tulip-stem {
       position: absolute;
       bottom: 24px;
       left: 50%;
-      width: 44px;
-      height: 10px;
-      transform: translateX(-50%);
-      background: var(--gold);
+      width: 5px;
+      background: linear-gradient(to top, #059669, var(--stem));
       border-radius: 999px;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+      transform-origin: bottom center;
+      z-index: 2;
     }
+    .tulip-stem.t1 { height: 155px; transform: translateX(-50%) rotate(-19deg); }
+    .tulip-stem.t2 { height: 185px; transform: translateX(-50%) rotate(-10deg); }
+    .tulip-stem.t3 { height: 198px; transform: translateX(-50%) rotate(0deg); }
+    .tulip-stem.t4 { height: 185px; transform: translateX(-50%) rotate(10deg); }
+    .tulip-stem.t5 { height: 155px; transform: translateX(-50%) rotate(19deg); }
+    .tulip-stem.t6 { height: 142px; transform: translateX(-50%) rotate(-5deg); }
+    .tulip-stem.t7 { height: 142px; transform: translateX(-50%) rotate(5deg); }
 
-    .mini-flower {
+    .tulip-leaf {
       position: absolute;
-      width: 62px;
-      height: 62px;
-      transform-origin: center;
+      width: 24px;
+      height: 11px;
+      background: linear-gradient(90deg, #10b981, #6ee7b7);
+      border-radius: 100% 0 100% 0;
+      z-index: 2;
+    }
+    .tulip-leaf.l1 { top: 110px; left: 52px; transform: rotate(-28deg); }
+    .tulip-leaf.l2 { top: 96px; right: 54px; transform: scaleX(-1) rotate(-26deg); }
+    .tulip-leaf.l3 { top: 132px; left: 78px; transform: rotate(15deg); }
+
+    .tulip-bud {
+      position: absolute;
+      width: 34px;
+      height: 44px;
+      z-index: 3;
       filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.55));
     }
-    .mini-flower.f-left { top: 44px; left: 16px; transform: scale(0.84) rotate(-14deg); }
-    .mini-flower.f-right { top: 46px; right: 16px; transform: scale(0.84) rotate(14deg); }
-    .mini-flower.f-top-left { top: 14px; left: 46px; transform: scale(0.74) rotate(-8deg); }
-    .mini-flower.f-top-right { top: 14px; right: 46px; transform: scale(0.74) rotate(8deg); }
-    .mini-flower.f-center { top: 28px; left: 50%; transform: translateX(-50%) scale(1.04); }
 
-    .m-petal {
+    .tulip-bud::before,
+    .tulip-bud::after {
+      content: "";
       position: absolute;
-      width: 22px;
-      height: 22px;
-      background: var(--accent);
-      border-radius: 50% 50% 0 50%;
-      top: 50%;
-      left: 50%;
-      transform-origin: bottom right;
+      bottom: 0;
+      width: 19px;
+      height: 40px;
+      border-radius: 50% 50% 18% 50%;
     }
-    .mini-flower.f-left .m-petal,
-    .mini-flower.f-right .m-petal { background: #f472b6; }
-    .mini-flower.f-top-left .m-petal,
-    .mini-flower.f-top-right .m-petal { background: #fda4af; }
-    .m-petal:nth-child(even) { background: #ffe4e6; }
-    .m-petal:nth-child(1) { transform: translate(-100%, -100%) rotate(0deg); }
-    .m-petal:nth-child(2) { transform: translate(-100%, -100%) rotate(60deg); }
-    .m-petal:nth-child(3) { transform: translate(-100%, -100%) rotate(120deg); }
-    .m-petal:nth-child(4) { transform: translate(-100%, -100%) rotate(180deg); }
-    .m-petal:nth-child(5) { transform: translate(-100%, -100%) rotate(240deg); }
-    .m-petal:nth-child(6) { transform: translate(-100%, -100%) rotate(300deg); }
+    .tulip-bud::before {
+      left: 0;
+      background: linear-gradient(180deg, #fecdd3 0%, #fb7185 65%, #e11d48 100%);
+      transform: rotate(-8deg);
+    }
+    .tulip-bud::after {
+      right: 0;
+      background: linear-gradient(180deg, #ffe4e6 0%, #f472b6 68%, #db2777 100%);
+      transform: scaleX(-1) rotate(-8deg);
+    }
 
-    .m-center {
+    .tulip-bud span {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 18px;
+      height: 42px;
+      margin: 0 auto;
+      border-radius: 50% 50% 25% 25%;
+      background: linear-gradient(180deg, #fff1f2 0%, #fda4af 70%, #fb7185 100%);
+      box-shadow: inset 0 -6px 8px rgba(225, 29, 72, 0.25);
+    }
+
+    .tulip-bud.b1 { top: 54px; left: 26px; transform: rotate(-22deg); }
+    .tulip-bud.b2 { top: 20px; left: 56px; transform: rotate(-10deg); }
+    .tulip-bud.b3 { top: 8px; left: 98px; transform: rotate(0deg); }
+    .tulip-bud.b4 { top: 20px; right: 56px; transform: rotate(10deg); }
+    .tulip-bud.b5 { top: 54px; right: 26px; transform: rotate(22deg); }
+    .tulip-bud.b6 { top: 72px; left: 68px; transform: rotate(-6deg) scale(0.92); }
+    .tulip-bud.b7 { top: 72px; right: 68px; transform: rotate(6deg) scale(0.92); }
+
+    .bouquet-wrap-back {
       position: absolute;
-      top: 50%;
+      bottom: 14px;
       left: 50%;
-      width: 15px;
-      height: 15px;
-      background: var(--gold);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+      width: 96px;
+      height: 62px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.48), rgba(190, 24, 93, 0.62));
+      clip-path: polygon(12% 0%, 88% 0%, 72% 100%, 28% 100%);
+      z-index: 2;
+    }
+
+    .bouquet-tail {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 34px;
+      height: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #e11d48, #9f1239);
+      border-radius: 0 0 14px 14px;
+      z-index: 1;
+    }
+
+    .envelope-card {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      width: 124px;
+      height: 78px;
+      transform: translateX(-50%);
+      background: linear-gradient(160deg, #ffe4e6, #fbcfe8);
+      border-radius: 10px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), 0 0 18px rgba(251, 113, 133, 0.38);
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      background: linear-gradient(180deg, #fff1f2, #fda4af);
+      clip-path: polygon(0% 0%, 100% 0%, 50% 92%);
+      border-bottom: 1px solid rgba(225, 29, 72, 0.15);
+    }
+
+    .envelope-heart {
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--accent-dark);
+      font-size: 1.15rem;
+      z-index: 6;
+      filter: drop-shadow(0 2px 4px rgba(225, 29, 72, 0.25));
     }
 
     .greeting {
       font-size: clamp(2rem, 7vw, 3.1rem);
       font-weight: normal;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #fff1f2;
       text-shadow: 0 0 22px rgba(251, 113, 133, 0.38);
     }
@@ -289,9 +340,7 @@
     }
 
     /* --- 3D FLIPPABLE LETTER CARDS (HEIGHT-SAFE) --- */
-    .flip-stage {
-      perspective: 1400px;
-    }
+    .flip-stage { perspective: 1400px; }
 
     .flip-card {
       position: relative;
@@ -299,9 +348,7 @@
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .flip-card.is-flipped {
-      transform: rotateY(180deg);
-    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
 
     .flip-face {
       backface-visibility: hidden;
@@ -310,13 +357,8 @@
       overflow-y: auto;
     }
 
-    .flip-face.back {
-      transform: rotateY(180deg);
-    }
-
-    .flip-face.is-hidden-face {
-      display: none;
-    }
+    .flip-face.back { transform: rotateY(180deg); }
+    .flip-face.is-hidden-face { display: none; }
 
     .paper-card {
       background: var(--card-bg);
@@ -511,43 +553,38 @@
   <canvas id="fx-canvas"></canvas>
 
   <main class="stage">
-    <!-- 1. OPENING WITH GLOWING BOUQUET -->
+    <!-- 1. OPENING: TULIP BOUQUET + ENVELOPE -->
     <section id="screen-opening" class="screen active visible">
       <div class="opening-box" onclick="goToScreen('screen-letter')" role="button" tabindex="0">
         <div class="bouquet" aria-hidden="true">
           <div class="bouquet-glow"></div>
-          <div class="b-stem s1"></div>
-          <div class="b-stem s2"></div>
-          <div class="b-stem s3"></div>
 
-          <div class="mini-flower f-top-left">
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-center"></div>
-          </div>
-          <div class="mini-flower f-top-right">
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-center"></div>
-          </div>
-          <div class="mini-flower f-left">
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-center"></div>
-          </div>
-          <div class="mini-flower f-right">
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-center"></div>
-          </div>
-          <div class="mini-flower f-center">
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-petal"></div><div class="m-petal"></div><div class="m-petal"></div>
-            <div class="m-center"></div>
-          </div>
+          <div class="tulip-stem t1"></div>
+          <div class="tulip-stem t2"></div>
+          <div class="tulip-stem t3"></div>
+          <div class="tulip-stem t4"></div>
+          <div class="tulip-stem t5"></div>
+          <div class="tulip-stem t6"></div>
+          <div class="tulip-stem t7"></div>
 
-          <div class="b-wrap"></div>
-          <div class="b-ribbon"></div>
+          <div class="tulip-leaf l1"></div>
+          <div class="tulip-leaf l2"></div>
+          <div class="tulip-leaf l3"></div>
+
+          <div class="tulip-bud b1"><span></span></div>
+          <div class="tulip-bud b2"><span></span></div>
+          <div class="tulip-bud b3"><span></span></div>
+          <div class="tulip-bud b4"><span></span></div>
+          <div class="tulip-bud b5"><span></span></div>
+          <div class="tulip-bud b6"><span></span></div>
+          <div class="tulip-bud b7"><span></span></div>
+
+          <div class="bouquet-wrap-back"></div>
+          <div class="bouquet-tail"></div>
+
+          <div class="envelope-card">
+            <span class="envelope-heart">♥</span>
+          </div>
         </div>
 
         <h1 class="greeting">Hello, my love</h1>
@@ -658,8 +695,9 @@
               </button>
             </div>
             <h2>Here’s to Us</h2>
-            <p>No matter what the next chapter brings, I’m so grateful to share it with you. Thank you for being someone I can look up to, laugh with, and count on.</p>
-            <p>Wishing you peace, strength, and good things ahead as we close out the year together.</p>
+            <p>We are finally at the end of 2026. Another chapter is ahead of us, my love, and I’m so excited for what life has in store for us. There will be a lot of changes along the way—both in your life and mine—but one thing I can reassure you of is that as long as you allow me to, I will be your constant. I will stay with you, love you, and care for you no matter the distance between us.</p>
+            <p>Whatever lies ahead, I promise to walk with you through the highs and the lows. I will celebrate every victory with you as if it were my own, and I will hold space for you on the days that feel heavy. Even when life gets hectic and our days get a little too busy, I promise to always make time for you—to listen, to check in, and to remind you that you are never alone. I will uplift you and encourage you to chase your dreams and fly high, and no matter where life takes you, I will always be your number one fan, cheering the loudest in your corner. And when you are tired, I will be right here whenever you need me.</p>
+            <p><strong>I love you so much, baby—more than words can say.</strong></p>
             <div class="btn-row">
               <button class="btn btn-soft-dark" onclick="goToScreen('screen-memories')">← Back to Memories</button>
               <button class="btn btn-primary" onclick="triggerFinale()">Celebrate With Fireworks &amp; Hearts ✨</button>
@@ -675,8 +713,9 @@
               </button>
             </div>
             <h2>Por Nosotros</h2>
-            <p>Sin importar lo que traiga el próximo capítulo, agradezco mucho compartirlo contigo. Gracias por ser alguien a quien admiro, con quien río y en quien puedo confiar.</p>
-            <p>Te deseo paz, fuerza y cosas bonitas por delante mientras cerramos el año juntos.</p>
+            <p>Por fin estamos al final de 2026. Nos espera otro capítulo, mi amor, y me emociona muchísimo lo que la vida tiene guardado para nosotros. Habrá muchos cambios en el camino —tanto en tu vida como en la mía—, pero de algo sí puedo asegurarte: mientras tú me lo permitas, seré tu constante. Me quedaré contigo, te amaré y te cuidaré sin importar la distancia entre nosotros.</p>
+            <p>Pase lo que pase, te prometo caminar contigo en las buenas y en las malas. Celebraré cada victoria contigo como si fuera mía y haré espacio para ti en los días que se sientan pesados. Incluso cuando la vida se vuelva agitada y nuestros días estén demasiado ocupados, te prometo hacer siempre tiempo para ti: para escucharte, saber cómo estás y recordarte que nunca estás solo. Te animaré y te impulsaré a perseguir tus sueños y volar alto, y vaya donde vaya la vida, siempre seré tu fan número uno, animándote más fuerte desde tu esquina. Y cuando estés cansado, aquí estaré siempre que me necesites.</p>
+            <p><strong>Te amo muchísimo, bebé, más de lo que las palabras pueden decir.</strong></p>
             <div class="btn-row">
               <button class="btn btn-soft-dark" onclick="goToScreen('screen-memories')">← Back to Memories</button>
               <button class="btn btn-primary" onclick="triggerFinale()">Celebrate With Fireworks &amp; Hearts ✨</button>
