@@ -515,8 +515,6 @@
       margin-bottom: 16px;
     }
 
-    .spotlight-photo { width: 100%; max-height: 300px; object-fit: cover; border-radius: 14px; margin-bottom: 18px; }
-    .spotlight-video { width: 100%; max-height: 320px; border-radius: 14px; margin-bottom: 18px; background: #0f172a; }
     .spotlight-emoji-box {
       width: 88px; height: 88px; margin: 0 auto 18px; border-radius: 22px;
       background: linear-gradient(135deg, #ffe4e6, #fef3c7);
@@ -655,7 +653,7 @@
         <div class="reasons-grid" id="reasons-grid"></div>
         <div class="btn-row" style="margin-top: 26px;">
           <button class="btn btn-soft" onclick="goToScreen('screen-letter')">← Back to Letter</button>
-          <button class="btn btn-primary" onclick="goToScreen('screen-memories')">Memories Together →</button>
+          <button class="btn btn-primary" onclick="goToScreen('screen-closing')">One Last Message →</button>
         </div>
       </div>
       <div id="reason-spotlight-view" class="spotlight-wrap hidden">
@@ -663,26 +661,7 @@
       </div>
     </section>
 
-    <!-- 4. MEMORIES TOGETHER -->
-    <section id="screen-memories" class="screen">
-      <div id="memories-grid-view">
-        <div class="reasons-header">
-          <h2>Memories Together</h2>
-          <p>Tap a box to view a picture or short clip with its story</p>
-          <div class="progress-pill" id="memories-progress-pill">0 opened</div>
-        </div>
-        <div class="reasons-grid" id="memories-grid"></div>
-        <div class="btn-row" style="margin-top: 26px;">
-          <button class="btn btn-soft" onclick="goToScreen('screen-reasons')">← Back to Reasons</button>
-          <button class="btn btn-primary" onclick="goToScreen('screen-closing')">One Last Message →</button>
-        </div>
-      </div>
-      <div id="memory-spotlight-view" class="spotlight-wrap hidden">
-        <div class="spotlight-card" id="memory-spotlight-card"></div>
-      </div>
-    </section>
-
-    <!-- 5. CLOSING LONG LETTER (FLIPPABLE EN / ES) -->
+    <!-- 4. CLOSING LONG LETTER (FLIPPABLE EN / ES) -->
     <section id="screen-closing" class="screen">
       <div class="flip-stage">
         <div class="flip-card" id="closing-flip-card">
@@ -699,7 +678,7 @@
             <p>Whatever lies ahead, I promise to walk with you through the highs and the lows. I will celebrate every victory with you as if it were my own, and I will hold space for you on the days that feel heavy. Even when life gets hectic and our days get a little too busy, I promise to always make time for you—to listen, to check in, and to remind you that you are never alone. I will uplift you and encourage you to chase your dreams and fly high, and no matter where life takes you, I will always be your number one fan, cheering the loudest in your corner. And when you are tired, I will be right here whenever you need me.</p>
             <p><strong>I love you so much, baby—more than words can say.</strong></p>
             <div class="btn-row">
-              <button class="btn btn-soft-dark" onclick="goToScreen('screen-memories')">← Back to Memories</button>
+              <button class="btn btn-soft-dark" onclick="goToScreen('screen-reasons')">← Back to Reasons</button>
               <button class="btn btn-primary" onclick="triggerFinale()">Celebrate With Fireworks &amp; Hearts ✨</button>
             </div>
           </div>
@@ -717,7 +696,7 @@
             <p>Pase lo que pase, te prometo caminar contigo en las buenas y en las malas. Celebraré cada victoria contigo como si fuera mía y haré espacio para ti en los días que se sientan pesados. Incluso cuando la vida se vuelva agitada y nuestros días estén demasiado ocupados, te prometo hacer siempre tiempo para ti: para escucharte, saber cómo estás y recordarte que nunca estás solo. Te animaré y te impulsaré a perseguir tus sueños y volar alto, y vaya donde vaya la vida, siempre seré tu fan número uno, animándote más fuerte desde tu esquina. Y cuando estés cansado, aquí estaré siempre que me necesites.</p>
             <p><strong>Te amo muchísimo, bebé, más de lo que las palabras pueden decir.</strong></p>
             <div class="btn-row">
-              <button class="btn btn-soft-dark" onclick="goToScreen('screen-memories')">← Back to Memories</button>
+              <button class="btn btn-soft-dark" onclick="goToScreen('screen-reasons')">← Back to Reasons</button>
               <button class="btn btn-primary" onclick="triggerFinale()">Celebrate With Fireworks &amp; Hearts ✨</button>
             </div>
           </div>
@@ -763,13 +742,6 @@
       { text: "Simply knowing you're in my corner.", emoji: "🤍" },
       { text: "The way you turn simple plans into memories.", emoji: "✨" },
       { text: "Everything we're still going to build together.", emoji: "🚀" }
-    ];
-
-    const MEMORIES = [
-      { title: "Favorite Clip", emoji: "🎬", video: "clip1.mp4", description: "Write the story or caption for this short clip underneath." },
-      { title: "Sweet Memory", emoji: "📸", photo: "babykohehe.jpg", description: "Write what made this picture special to you." },
-      { title: "Late Talk", emoji: "🌙", photo: "memory2.jpg", description: "Add a short note about this moment together." },
-      { title: "Looking Ahead", emoji: "✨", photo: "memory3.jpg", description: "Write a favorite memory or something you look forward to next." }
     ];
 
     const BG_CONFIG = {
@@ -840,15 +812,12 @@
 
     function goToScreen(targetId) {
       startMusicOnce();
-      const activeVideo = memSpotlightCard ? memSpotlightCard.querySelector('video') : null;
-      if (activeVideo) activeVideo.pause();
 
       const current = document.querySelector('.screen.active');
       const next = document.getElementById(targetId);
       if (!next || current === next) return;
 
       if (targetId === 'screen-reasons') closeSpotlight();
-      if (targetId === 'screen-memories') closeMemorySpotlight();
 
       if (current) {
         current.classList.remove('visible');
@@ -900,16 +869,12 @@
       boxElements[index].querySelector('.closed-label').textContent = 'Tap to read again';
       updateProgress();
 
-      const mediaHtml = item.photo
-        ? `<img class="spotlight-photo" src="${item.photo}" alt="Reason ${index + 1}" onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${item.emoji || '❤️'}</div>';" />`
-        : `<div class="spotlight-emoji-box">${item.emoji || '❤️'}</div>`;
-
       const prevIndex = (index - 1 + REASONS.length) % REASONS.length;
       const nextIndex = (index + 1) % REASONS.length;
 
       spotlightCard.innerHTML = `
         <span class="spotlight-tag">Reason #${index + 1} of ${REASONS.length}</span>
-        ${mediaHtml}
+        <div class="spotlight-emoji-box">${item.emoji || '❤️'}</div>
         <p class="spotlight-message">${item.text}</p>
         <div class="spotlight-controls">
           <button class="btn btn-primary" onclick="closeSpotlight()">← Back to All Boxes</button>
@@ -927,71 +892,6 @@
     function closeSpotlight() {
       spotlightView.classList.add('hidden');
       gridView.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    const memGrid = document.getElementById('memories-grid');
-    const memGridView = document.getElementById('memories-grid-view');
-    const memSpotlightView = document.getElementById('memory-spotlight-view');
-    const memSpotlightCard = document.getElementById('memory-spotlight-card');
-    const memProgressPill = document.getElementById('memories-progress-pill');
-    const seenMemories = new Set();
-    const memBoxElements = [];
-
-    function updateMemoryProgress() {
-      memProgressPill.textContent = `${seenMemories.size} of ${MEMORIES.length} opened`;
-    }
-
-    MEMORIES.forEach((mem, index) => {
-      const box = document.createElement('div');
-      box.className = 'reason-box';
-      box.setAttribute('role', 'button');
-      box.setAttribute('tabindex', '0');
-      box.innerHTML = `<span class="box-icon">${mem.emoji || '🎞️'}</span><span class="num">Memory #${index + 1}</span><span class="closed-label">${mem.title || 'Tap to view'}</span>`;
-      box.addEventListener('click', () => openMemorySpotlight(index));
-      memGrid.appendChild(box);
-      memBoxElements.push(box);
-    });
-    updateMemoryProgress();
-
-    function openMemorySpotlight(index) {
-      const mem = MEMORIES[index];
-      seenMemories.add(index);
-      memBoxElements[index].classList.add('seen');
-      updateMemoryProgress();
-
-      let mediaHtml = `<div class="spotlight-emoji-box">${mem.emoji || '🎞️'}</div>`;
-      if (mem.video) {
-        mediaHtml = `<video class="spotlight-video" src="${mem.video}" controls playsinline preload="metadata"></video>`;
-      } else if (mem.photo) {
-        mediaHtml = `<img class="spotlight-photo" src="${mem.photo}" alt="${mem.title || 'Memory ' + (index + 1)}" onerror="this.outerHTML='<div class=\\'spotlight-emoji-box\\'>${mem.emoji || '📸'}</div>';" />`;
-      }
-
-      const prevIdx = (index - 1 + MEMORIES.length) % MEMORIES.length;
-      const nextIdx = (index + 1) % MEMORIES.length;
-
-      memSpotlightCard.innerHTML = `
-        <span class="spotlight-tag">Memory #${index + 1} of ${MEMORIES.length}${mem.title ? ' · ' + mem.title : ''}</span>
-        ${mediaHtml}
-        <p class="spotlight-message">${mem.description}</p>
-        <div class="spotlight-controls">
-          <button class="btn btn-primary" onclick="closeMemorySpotlight()">← Back to All Memories</button>
-          <div class="spotlight-nav-pair">
-            <button class="btn btn-soft-dark" onclick="openMemorySpotlight(${prevIdx})">‹ Previous</button>
-            <button class="btn btn-soft-dark" onclick="openMemorySpotlight(${nextIdx})">Next ›</button>
-          </div>
-        </div>
-      `;
-      memGridView.classList.add('hidden');
-      memSpotlightView.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function closeMemorySpotlight() {
-      const activeVideo = memSpotlightCard.querySelector('video');
-      if (activeVideo) activeVideo.pause();
-      memSpotlightView.classList.add('hidden');
-      memGridView.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
