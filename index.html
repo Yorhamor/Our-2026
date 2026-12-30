@@ -623,7 +623,7 @@
       <div class="smooth-flip" id="letter-flip-wrap">
         <div class="paper-card" id="letter-card">
           <div class="card-top-bar">
-            <span class="finale-badge" id="letter-badge">· English</span>
+            <span class="finale-badge" id="letter-badge">English</span>
             <button class="lang-btn" type="button" id="letter-lang-btn" onclick="swapLetterLang('letter')">
               Flip to Español ↻
             </button>
@@ -731,7 +731,7 @@
         card.classList.toggle('spanish-mode', isEs);
 
         if (which === 'letter') {
-          badge.textContent = isEs ? 'Carta 1 · Español' : 'Letter 1 · English';
+          badge.textContent = isEs ? 'Español' : 'English';
         } else {
           badge.textContent = isEs ? 'Fin de Año · Español' : 'End of the Year · English';
         }
